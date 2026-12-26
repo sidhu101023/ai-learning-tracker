@@ -1,0 +1,333 @@
+@import "tailwindcss";
+
+@property --border-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 135deg;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100dvh;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #030308;
+    color: #f8fafc;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+@keyframes rotate-border {
+  from {
+    --border-angle: 0deg;
+  }
+  to {
+    --border-angle: 360deg;
+  }
+}
+
+@keyframes aurora-drift-slow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(1.5%, -1.5%, 0) scale(1.03);
+  }
+}
+
+@keyframes aurora-drift-reverse {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-1.5%, 1.2%, 0) scale(1.02);
+  }
+}
+
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.992);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes modal-pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes check-pop {
+  0% {
+    transform: scale(0.65);
+    opacity: 0.5;
+  }
+  60% {
+    transform: scale(1.16);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@layer components {
+  .animate-page-in {
+    animation: page-fade-in 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .animate-modal-in {
+    animation: modal-pop-in 240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .animate-check-pop {
+    animation: check-pop 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .aurora-drift-slow {
+    animation: aurora-drift-slow 22s ease-in-out infinite;
+  }
+
+  .aurora-drift-reverse {
+    animation: aurora-drift-reverse 26s ease-in-out infinite;
+  }
+
+  /* Primary Liquid Glass Surface */
+  .liquid-glass {
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.09) 0%,
+      rgba(20, 22, 46, 0.46) 42%,
+      rgba(10, 11, 26, 0.64) 100%
+    );
+    backdrop-filter: blur(26px) saturate(165%);
+    -webkit-backdrop-filter: blur(26px) saturate(165%);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.24),
+      inset 0 -10px 26px rgba(0, 0, 0, 0.45),
+      inset 1px 0 14px rgba(56, 189, 248, 0.07),
+      inset -1px 0 14px rgba(192, 132, 252, 0.08),
+      0 20px 48px rgba(0, 0, 0, 0.58),
+      0 0 28px rgba(34, 211, 238, 0.05);
+  }
+
+  /* Specular Liquid Reflections inside cards */
+  .liquid-glass-refraction::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background:
+      radial-gradient(
+        110% 70% at 14% 8%,
+        rgba(255, 255, 255, 0.2) 0%,
+        rgba(255, 255, 255, 0.04) 28%,
+        transparent 56%
+      ),
+      radial-gradient(
+        85% 60% at 88% 8%,
+        rgba(125, 211, 252, 0.16) 0%,
+        transparent 52%
+      ),
+      radial-gradient(
+        90% 65% at 16% 92%,
+        rgba(216, 180, 254, 0.14) 0%,
+        transparent 54%
+      );
+    opacity: 0.9;
+    transition: opacity 320ms ease;
+  }
+
+  .liquid-glass-refraction::after {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border-radius: inherit;
+    pointer-events: none;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow:
+      inset 0 2px 10px rgba(255, 255, 255, 0.07),
+      inset 0 -3px 12px rgba(0, 0, 0, 0.35);
+  }
+
+  /* Domain card hover glow */
+  .liquid-domain-card {
+    transition:
+      transform 340ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 340ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 340ms ease,
+      background 340ms ease;
+  }
+
+  .liquid-domain-card:hover {
+    transform: translateY(-3px) scale(1.032);
+    border-color: rgba(165, 243, 252, 0.38);
+    box-shadow:
+      inset 0 1px 1.5px rgba(255, 255, 255, 0.34),
+      inset 0 -10px 28px rgba(0, 0, 0, 0.48),
+      0 24px 56px rgba(0, 0, 0, 0.68),
+      -10px 0 32px rgba(34, 211, 238, 0.16),
+      10px 0 32px rgba(217, 70, 239, 0.16);
+  }
+
+  .liquid-domain-card:active {
+    transform: translateY(0) scale(0.992);
+  }
+
+  /* Wide Lesson Panel */
+  .liquid-glass-panel {
+    position: relative;
+    background: linear-gradient(
+      160deg,
+      rgba(255, 255, 255, 0.065) 0%,
+      rgba(16, 18, 38, 0.54) 38%,
+      rgba(9, 10, 24, 0.72) 100%
+    );
+    backdrop-filter: blur(32px) saturate(165%);
+    -webkit-backdrop-filter: blur(32px) saturate(165%);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.22),
+      inset 0 -14px 36px rgba(0, 0, 0, 0.5),
+      0 28px 72px rgba(0, 0, 0, 0.68),
+      0 0 40px rgba(59, 130, 246, 0.07);
+  }
+
+  /* Glass Pill Button */
+  .liquid-glass-btn {
+    position: relative;
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.11) 0%,
+      rgba(22, 25, 52, 0.55) 55%,
+      rgba(12, 14, 32, 0.72) 100%
+    );
+    backdrop-filter: blur(20px) saturate(155%);
+    -webkit-backdrop-filter: blur(20px) saturate(155%);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.24),
+      0 10px 26px rgba(0, 0, 0, 0.48);
+    transition:
+      transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 220ms ease,
+      box-shadow 220ms ease,
+      background 220ms ease;
+  }
+
+  .liquid-glass-btn:hover {
+    transform: translateY(-1px) scale(1.02);
+    border-color: rgba(165, 243, 252, 0.42);
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.32),
+      0 14px 32px rgba(0, 0, 0, 0.58),
+      0 0 22px rgba(56, 189, 248, 0.2),
+      0 0 26px rgba(192, 132, 252, 0.16);
+  }
+
+  .liquid-glass-btn:active {
+    transform: scale(0.98);
+  }
+
+  /* Animated Gradient Border for Active Topic Card */
+  .animated-gradient-ring::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 2px;
+    border-radius: inherit;
+    background: conic-gradient(
+      from var(--border-angle),
+      #22d3ee 0deg,
+      #3b82f6 85deg,
+      #a855f7 175deg,
+      #ec4899 260deg,
+      #38bdf8 320deg,
+      #22d3ee 360deg
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+    animation: rotate-border 5.5s linear infinite;
+    z-index: 2;
+  }
+
+  .active-topic-glow {
+    box-shadow:
+      inset 0 1px 2px rgba(255, 255, 255, 0.36),
+      inset 0 -12px 28px rgba(0, 0, 0, 0.48),
+      0 24px 60px rgba(0, 0, 0, 0.72),
+      -8px -6px 34px rgba(34, 211, 238, 0.32),
+      8px 8px 36px rgba(217, 70, 239, 0.28);
+  }
+
+  /* Subtle Modal Gradient Border */
+  .modal-gradient-border::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1.5px;
+    border-radius: inherit;
+    background: linear-gradient(
+      135deg,
+      rgba(34, 211, 238, 0.65) 0%,
+      rgba(59, 130, 246, 0.45) 35%,
+      rgba(168, 85, 247, 0.6) 72%,
+      rgba(236, 72, 153, 0.65) 100%
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* Custom Sleek Scrollbar */
+  .glass-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .glass-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .glass-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: 9999px;
+  }
+
+  .glass-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(165, 243, 252, 0.3);
+  }
+}
